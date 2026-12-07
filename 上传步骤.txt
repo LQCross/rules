@@ -1,10 +1,27 @@
-# 上传说明
+# 特看精灵 · QX 覆写包（分离式，已修复 QX 解析报错）
 
-1. 打开 https://github.com/LQCross/rules
-2. Add file → Upload files → 把本目录 4 个文件拖进去（README 不用传）
-3. Commit changes
-4. QX → 设置 → 重写 → + → 添加引用：
-   https://raw.githubusercontent.com/LQCross/rules/main/tkjl-advanced-folded.conf
-   备用 https://cdn.jsdelivr.net/gh/LQCross/rules@main/tkjl-advanced-folded.conf
-5. 开启重写总开关 + MITM 装证书并在 iOS 证书信任设置里信任
-6. 微信删掉小程序重进，打开「高级功能」
+## 为什么之前报错
+QX 的 rewrite 规则行只认 `pattern url action 单一参数`。
+内联版把整段 JS 塞进规则行，QX 按空格切分出多个 token，判为 invalid line，整个引用拒绝加载。
+本包用分离式：规则行只放一个 js 的 URL，与已跑通的 LQCross/rules/wkey.conf 同构。
+
+## 上传（三个文件一起，缺一个就 404）
+1. https://github.com/LQCross/rules
+2. Add file → Upload files
+3. 拖入本目录全部 3 个文件 → Commit changes
+   不要上传任何 *-folded.conf
+
+## QX 引用
+设置 → 重写 → 右上 + → 添加引用：
+  https://raw.githubusercontent.com/LQCross/rules/main/tkjl-advanced.conf
+备用：
+  https://cdn.jsdelivr.net/gh/LQCross/rules@main/tkjl-advanced.conf
+
+再打开：
+- 设置 → 重写 总开关
+- 设置 → MITM 总开关 + 安装证书
+- iOS 设置 → 通用 → 关于本机 → 证书信任设置 → 打开 Quantumult X
+
+## 生效
+微信删除小程序 → 重新进入 → 打开「高级功能」
+两个开关应不再置灰，点击不弹「请先使用激活码激活高级功能」。
