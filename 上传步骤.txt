@@ -1,0 +1,10 @@
+# 上传说明
+
+1. 打开 https://github.com/LQCross/rules
+2. Add file → Upload files → 把本目录 4 个文件拖进去（README 不用传）
+3. Commit changes
+4. QX → 设置 → 重写 → + → 添加引用：
+   https://raw.githubusercontent.com/LQCross/rules/main/tkjl-advanced-folded.conf
+   备用 https://cdn.jsdelivr.net/gh/LQCross/rules@main/tkjl-advanced-folded.conf
+5. 开启重写总开关 + MITM 装证书并在 iOS 证书信任设置里信任
+6. 微信删掉小程序重进，打开「高级功能」
